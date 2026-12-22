@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 CWD=`pwd`
 TARGET=`rustc -vV | sed -n 's|host: ||p'`
 

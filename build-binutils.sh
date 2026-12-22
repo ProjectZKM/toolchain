@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 CWD=`pwd`
 cd $CWD/binutils-gdb
 rm -rf build && mkdir build

@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 export MACOSX_DEPLOYMENT_TARGET=12
 
 . "$HOME/.cargo/env"
@@ -16,7 +18,9 @@ done
 ./x build --stage 2 compiler/rustc
 BOOTSTRAP_SKIP_TARGET_SANITY=1 ./x build --target ${TARGET},mips-zkm-zkvm-elf,mipsel-zkm-zkvm-elf
 BOOTSTRAP_SKIP_TARGET_SANITY=1 ./x install --target ${TARGET},mips-zkm-zkvm-elf,mipsel-zkm-zkvm-elf
-cp -f /usr/lib64/libcrypto.so.3* /usr/lib64/libssl.so.3* $CWD/rust-staged/lib
+if [ -e /usr/lib64/libcrypto.so.3 ];then
+	cp -f /usr/lib64/libcrypto.so.3* /usr/lib64/libssl.so.3* $CWD/rust-staged/lib
+fi
 cp -rf ./build/${TARGET}/stage2/lib/rustlib/${TARGET}/lib/* $CWD/rust-staged/lib/rustlib/${TARGET}/lib
 
 cp -rf ./build/${TARGET}/llvm/lib/clang $CWD/rust-staged/lib
