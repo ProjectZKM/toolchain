@@ -4,6 +4,11 @@ set -e
 
 CWD=`pwd`
 
+# newlib is on cygwin-3_6-branch and binutils-gdb on master. Both are pinned
+# so that a release can be rebuilt from the same sources.
+NEWLIB_REV=fd727c66d05a39664ca38ed6bde7e66e76f65c6a
+BINUTILS_REV=380978415f02c6b5d9923cd5eed7fdd0744e9f66
+
 . "$HOME/.cargo/env"
 RUSTUP_PERMIT_COPY_RENAME=true rustup toolchain install nightly
 RUSTUP_PERMIT_COPY_RENAME=true rustup default nightly
@@ -42,18 +47,19 @@ sed -i.backup 's@#build.extended = .*@build.extended = true@' rust-workspace/boo
 if [ -d newlib ];then
 	git -C newlib checkout .
 	git -C newlib clean -fdx
-	git -C newlib checkout cygwin-3_6-branch
-	git -C newlib pull --rebase
+	git -C newlib fetch origin
 else
 	git clone -b cygwin-3_6-branch https://sourceware.org/git/newlib-cygwin.git newlib
 fi
+git -C newlib checkout $NEWLIB_REV
 if [ -d binutils-gdb ];then
 	git -C binutils-gdb checkout .
 	git -C binutils-gdb clean -fdx
-	git -C binutils-gdb pull --rebase
+	git -C binutils-gdb fetch origin
 else
 	git clone https://sourceware.org/git/binutils-gdb.git binutils-gdb
 fi
+git -C binutils-gdb checkout $BINUTILS_REV
 
 if [ -d zkm ];then
 	git -C zkm checkout .
