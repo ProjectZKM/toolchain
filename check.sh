@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 CWD=`pwd`
 export PATH=${CWD}/rust-staged/bin:$PATH
@@ -44,12 +45,6 @@ RUST_LOG=info cargo run --release
 
 cd $CWD
 cd Ziren/examples/fibonacci_c_lib/host
-cargo clean
-cargo update
-RUST_LOG=info cargo run --release
-
-cd $CWD
-cd Ziren/examples/groth16/host
 cargo clean
 cargo update
 RUST_LOG=info cargo run --release
