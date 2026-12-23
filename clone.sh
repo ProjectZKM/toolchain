@@ -53,14 +53,6 @@ else
 	git clone https://sourceware.org/git/binutils-gdb.git binutils-gdb
 fi
 
-if [ -d zkm ];then
-	git -C zkm checkout .
-	git -C zkm clean -fdx
-	git -C zkm pull --rebase
-else
-	git clone https://github.com/ProjectZKM/zkm.git
-fi
-
 if [ -d Ziren ];then
 	git -C Ziren checkout .
 	git -C Ziren clean -fdx
