@@ -124,4 +124,6 @@ RUST_LOG=info cargo run --release
 cd $CWD
 cd reth-processor
 cargo clean
+# The Ziren v2.0.0 that reth-processor pins binds newlib's types unless the host's headers come first.
+export BINDGEN_EXTRA_CLANG_ARGS="-idirafter ${CWD}/rust-staged/lib/mips-zkm-elf/include"
 cargo run -r --locked --bin host -- --block-number 9831027 --chain-id 48816 --cache-dir ./bin/host
