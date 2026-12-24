@@ -136,5 +136,4 @@ RUSTFLAGS="-C target-cpu=native" cargo run -r --bin sha3
 cd $CWD
 cd reth-processor
 cargo clean
-cargo update
-cargo run -r --bin host -- --block-number 9831027 --chain-id 48816 --cache-dir ./bin/host
+cargo run -r --locked --bin host -- --block-number 9831027 --chain-id 48816 --cache-dir ./bin/host
