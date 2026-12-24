@@ -122,18 +122,6 @@ cargo update
 RUST_LOG=info cargo run --release
 
 cd $CWD
-cd zkvm-benchmarks/ziren
-cargo clean
-cargo update
-RUSTFLAGS="-C target-cpu=native" cargo run -r --bin modpow
-
-cd $CWD
-cd zkvm-benchmarks/ziren
-cargo clean
-cargo update
-RUSTFLAGS="-C target-cpu=native" cargo run -r --bin sha3
-
-cd $CWD
 cd reth-processor
 cargo clean
 cargo run -r --locked --bin host -- --block-number 9831027 --chain-id 48816 --cache-dir ./bin/host
