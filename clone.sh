@@ -61,14 +61,6 @@ else
 	git clone https://github.com/ProjectZKM/Ziren.git
 fi
 
-if [ -d zkvm-benchmarks ];then
-	git -C zkvm-benchmarks checkout .
-	git -C zkvm-benchmarks clean -fdx
-	git -C zkvm-benchmarks pull --rebase
-else
-	git clone https://github.com/ProjectZKM/zkvm-benchmarks.git
-fi
-
 if [ -d reth-processor ];then
 	git -C reth-processor checkout .
 	git -C reth-processor clean -fdx
