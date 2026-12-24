@@ -113,7 +113,7 @@ cd $CWD
 cd Ziren/examples/tendermint/host
 cargo clean
 cargo update
-RUST_LOG=info cargo run --release
+RUST_LOG=info cargo run --release --bin tendermint-host
 
 cd $CWD
 cd Ziren/examples/unconstrained/host
